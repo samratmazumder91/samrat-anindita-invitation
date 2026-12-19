@@ -150,7 +150,7 @@ html{scroll-behavior:smooth}
 <button class="btn submit" type="submit"><span class="en">Send my reply</span><span class="bn-only" lang="bn">উত্তর পাঠান</span></button>
 <p class="form-note" id="form-note" aria-live="polite"></p></form>
 <div class="thanks" id="thanks" hidden><div class="thanks-mark">✿</div><h3 id="thanks-h"></h3><p id="thanks-p"></p><a class="btn wa" id="wa-btn" target="_blank" rel="noopener" hidden><span class="en">Confirm on WhatsApp</span><span class="bn-only" lang="bn">হোয়াটসঅ্যাপে জানান</span></a><p><button type="button" class="linkish" id="edit-reply"><span class="en">Change my reply</span><span class="bn-only" lang="bn">উত্তর বদলান</span></button></p></div></section>
-<section class="scene closing" id="closing"><img alt="Kolkata wedding watercolour" src="assets/artwork-04.jpg"/><div class="copy farewell"><h2><span class="en" lang="en">Awaiting your gracious presence</span><span class="bn-only" lang="bn">আপনাদের আগমনের অপেক্ষায়</span></h2><p><span class="en" lang="en">Please join us, with your family, to bless the newlyweds.</span><span class="bn-only" lang="bn">সপরিবারে এসে নবদম্পতিকে আশীর্বাদ করবেন।</span></p><div class="ornament">❧ ✿ ❧</div><strong><span class="en" lang="en">The Mazumder Family</span><span class="bn-only" lang="bn">মজুমদার পরিবার</span></strong></div><span aria-hidden="true" class="petal" style="left:5%;animation-delay:0.0s;animation-duration:9s"></span><span aria-hidden="true" class="petal" style="left:19%;animation-delay:1.35s;animation-duration:10s"></span><span aria-hidden="true" class="petal" style="left:33%;animation-delay:2.7s;animation-duration:11s"></span><span aria-hidden="true" class="petal" style="left:47%;animation-delay:4.050000000000001s;animation-duration:9s"></span><span aria-hidden="true" class="petal" style="left:61%;animation-delay:5.4s;animation-duration:10s"></span><span aria-hidden="true" class="petal" style="left:75%;animation-delay:6.75s;animation-duration:11s"></span><span aria-hidden="true" class="petal" style="left:89%;animation-delay:8.100000000000001s;animation-duration:9s"></span></section><footer><div class="bn-only" lang="bn">আপনাদের আগমনের অপেক্ষায়</div><p><span class="en" lang="en">With love, The Mazumder Family</span><span class="bn-only" lang="bn">সস্নেহে, মজুমদার পরিবার</span></p><small class="en">Sajal · Kakali · Samrat · Soma · Nilotpal · Alex · Rio</small><p class="bn-only" lang="bn">সজল · কাকলি · সম্রাট · সোমা · নীলোৎপল · অ্যালেক্স · রিও</p></footer></div><div class="playbar" id="playbar" hidden><button id="pause-play" type="button"><span class="en">Pause</span><span class="bn-only" lang="bn">থামান</span></button><button id="replay" type="button"><span class="en">Replay</span><span class="bn-only" lang="bn">আবার দেখুন</span></button></div></main>
+<section class="scene closing" id="closing"><img alt="Kolkata wedding watercolour" src="assets/artwork-04.jpg"/><div class="copy farewell"><h2><span class="en" lang="en">Awaiting your gracious presence</span><span class="bn-only" lang="bn">আপনাদের আগমনের অপেক্ষায়</span></h2><p><span class="en" lang="en">Please join us, with your family, to bless the newlyweds.</span><span class="bn-only" lang="bn">সপরিবারে এসে নবদম্পতিকে আশীর্বাদ করবেন।</span></p><div class="ornament">❧ ✿ ❧</div><strong><span class="en" lang="en">The Mazumder Family</span><span class="bn-only" lang="bn">মজুমদার পরিবার</span></strong></div><span aria-hidden="true" class="petal" style="left:5%;animation-delay:0.0s;animation-duration:9s"></span><span aria-hidden="true" class="petal" style="left:19%;animation-delay:1.35s;animation-duration:10s"></span><span aria-hidden="true" class="petal" style="left:33%;animation-delay:2.7s;animation-duration:11s"></span><span aria-hidden="true" class="petal" style="left:47%;animation-delay:4.050000000000001s;animation-duration:9s"></span><span aria-hidden="true" class="petal" style="left:61%;animation-delay:5.4s;animation-duration:10s"></span><span aria-hidden="true" class="petal" style="left:75%;animation-delay:6.75s;animation-duration:11s"></span><span aria-hidden="true" class="petal" style="left:89%;animation-delay:8.100000000000001s;animation-duration:9s"></span></section><footer><div class="bn-only" lang="bn">আপনাদের আগমনের অপেক্ষায়</div><p><span class="en" lang="en">With love, The Mazumder Family</span><span class="bn-only" lang="bn">সস্নেহে, মজুমদার পরিবার</span></p><small class="en">Sajal · Kakali · Samrat · Soma · Nilotpal · Alex · Rio</small><p class="bn-only" lang="bn">সজল · কাকলি · সম্রাট · সোমা · নীলোৎপল · অ্যালেক্স · রিও</p></footer></div></main>
 <script>// ================= EDIT THESE when you have the details =================
 var CONFIG = {
   venue: "Gokul Banquets",   // venue name
@@ -290,19 +290,6 @@ var CONFIG = {
   D.querySelectorAll('.lang-radio').forEach(function (r) { r.addEventListener('change', renderAll); });
   renderAll();
 
-  /* ---------- envelope + gentle tour ---------- */
-  var pages = [].slice.call(D.querySelectorAll('#cover,#inside>section,#inside>footer')), timer = null, idx = 0, playbar = $('playbar'), pp = $('pause-play'), touring = false;
-  function lbl(en, bn) { pp.innerHTML = '<span class="en">' + en + '</span><span class="bn-only" lang="bn">' + bn + '</span>'; }
-  function stop() { clearTimeout(timer); timer = null; touring = false; lbl('Resume', 'চালু করুন'); }
-  function go() {
-    if (idx >= pages.length) { stop(); playbar.hidden = true; return; }
-    touring = true; pages[idx].scrollIntoView({ behavior: 'smooth', block: 'start' }); idx++;
-    timer = setTimeout(go, idx === 4 ? 16000 : 10000);
-  }
-  function startTour() { clearTimeout(timer); idx = 0; playbar.hidden = false; lbl('Pause', 'থামান'); go(); }
-  ['touchstart', 'wheel', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { if (touring) { stop(); playbar.hidden = true; } }, { passive: true }); });
-  pp.onclick = function () { if (timer) stop(); else { lbl('Pause', 'থামান'); go(); } };
-  $('replay').onclick = startTour;
   var op = $('royal-opening');
   /* ---------- background music (assets/song.mp3) ---------- */
   var au = new Audio(); au.loop = true; au.volume = .55; au.preload = 'auto'; au.src = 'assets/song.mp3';
@@ -311,18 +298,20 @@ var CONFIG = {
   var musicOk = false, wantMusic = true;
   au.addEventListener('canplaythrough', function () { musicOk = true; }, { once: true });
   function setMb() { mb.classList.toggle('off', au.paused); mb.title = au.paused ? 'Play music' : 'Pause music'; }
-  function playMusic() { if (!wantMusic) return; var p = au.play(); mb.hidden = false; if (p && p.catch) p.catch(function () {}); setMb(); }
+  function playMusic() { if (!wantMusic) return Promise.resolve(); mb.hidden = false; var p = au.play(); setMb(); return (p && p.catch) ? p.catch(function () {}) : Promise.resolve(); }
+  playMusic();
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (ev) { addEventListener(ev, function f() { if (au.paused && wantMusic) playMusic(); else removeEventListener(ev, f); }, { passive: true }); });
   au.addEventListener('error', function () { mb.hidden = true; wantMusic = false; });
   au.addEventListener('play', setMb); au.addEventListener('pause', setMb);
   mb.onclick = function () { if (au.paused) { wantMusic = true; au.play(); } else { wantMusic = false; au.pause(); } setMb(); };
-  D.addEventListener('visibilitychange', function () { if (D.hidden) au.pause(); else if (wantMusic && op.classList.contains('opening')) au.play().catch(function () {}); });
+  D.addEventListener('visibilitychange', function () { if (D.hidden) au.pause(); else if (wantMusic) au.play().catch(function () {}); });
 
   D.querySelectorAll('#royal-opening a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       if (op.classList.contains('opening')) return;
-      op.classList.add('opening'); playMusic();
-      setTimeout(startTour, reduce ? 0 : 450);
+      op.classList.add('opening');
+      setTimeout(function () { $('cover').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, reduce ? 0 : 450);
     });
   });
 })();
