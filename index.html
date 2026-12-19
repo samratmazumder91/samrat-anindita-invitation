@@ -124,6 +124,11 @@ html{scroll-behavior:smooth}
 .rsvp-form.locked{opacity:.62}
 .btn.submit.sent,.btn.submit:disabled{background:#cdbba0!important;border-color:#b9a384!important;color:#7a6a52!important;cursor:default;box-shadow:none}
 .btn.submit.sent span,.btn.submit:disabled span{color:inherit}
+
+#music-btn{position:fixed;top:64px;right:max(10px,calc(50% - 300px));z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid #b98c43;background:#84252dee;color:#fff4db;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0003;padding:0;display:grid;place-items:center;animation:mbpulse 2.6s ease-in-out infinite}
+#music-btn[hidden]{display:none}
+#music-btn.off{background:#cdbba0ee;color:#7a6a52;animation:none;text-decoration:line-through}
+@keyframes mbpulse{0%,100%{box-shadow:0 3px 12px #0003,0 0 0 0 #cda45f88}50%{box-shadow:0 3px 12px #0003,0 0 0 8px #cda45f00}}
 </style>
 </head>
 <body>
@@ -299,11 +304,24 @@ var CONFIG = {
   pp.onclick = function () { if (timer) stop(); else { lbl('Pause', 'থামান'); go(); } };
   $('replay').onclick = startTour;
   var op = $('royal-opening');
+  /* ---------- background music (assets/song.mp3) ---------- */
+  var au = new Audio(); au.loop = true; au.volume = .55; au.preload = 'auto'; au.src = 'assets/song.mp3';
+  var mb = D.createElement('button'); mb.type = 'button'; mb.id = 'music-btn'; mb.hidden = true; mb.setAttribute('aria-label', 'Music on / off'); mb.textContent = '♪';
+  D.body.appendChild(mb);
+  var musicOk = false, wantMusic = true;
+  au.addEventListener('canplaythrough', function () { musicOk = true; }, { once: true });
+  function setMb() { mb.classList.toggle('off', au.paused); mb.title = au.paused ? 'Play music' : 'Pause music'; }
+  function playMusic() { if (!wantMusic) return; var p = au.play(); mb.hidden = false; if (p && p.catch) p.catch(function () {}); setMb(); }
+  au.addEventListener('error', function () { mb.hidden = true; wantMusic = false; });
+  au.addEventListener('play', setMb); au.addEventListener('pause', setMb);
+  mb.onclick = function () { if (au.paused) { wantMusic = true; au.play(); } else { wantMusic = false; au.pause(); } setMb(); };
+  D.addEventListener('visibilitychange', function () { if (D.hidden) au.pause(); else if (wantMusic && op.classList.contains('opening')) au.play().catch(function () {}); });
+
   D.querySelectorAll('#royal-opening a').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       if (op.classList.contains('opening')) return;
-      op.classList.add('opening');
+      op.classList.add('opening'); playMusic();
       setTimeout(startTour, reduce ? 0 : 450);
     });
   });
