@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Samrat &amp; Anindita | Wedding Reception Invitation</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Samrat &amp; Anindita – Wedding Reception Invitation"><meta property="og:description" content="The Mazumder family warmly invites you. Saturday, 13 February 2027 · Kolkata. Tap to open your invitation."><meta property="og:image" content="https://samratmazumder91.github.io/samrat-anindita-invitation/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://samratmazumder91.github.io/samrat-anindita-invitation/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="The Mazumder family invites you to the wedding reception of Samrat and Anindita, 13 February 2027, Kolkata.">
 <meta name="claude:search" content="An animated bilingual (English and Bengali) wedding reception invitation for Samrat and Anindita, hosted by the Mazumder family. Watercolour Kolkata scenes with a tram, Howrah Bridge, jasmine garlands, lotus and brass lamps, an opening envelope, falling petals, family details, a countdown, calendar and map buttons, and an RSVP form. Warm cream, gold and deep red.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600&display=swap">
@@ -61,7 +62,7 @@ html{scroll-behavior:smooth}
 @keyframes nudge{50%{transform:translateY(3px)}}
 #royal-opening.opening .v6-seal,#royal-opening.opening .v6-open{animation:none}
 #royal-opening.opening .v6-flap{transform:rotateX(172deg)}
-#royal-opening.opening .v6-paper{transform:translateY(-7%);transition:transform .8s ease .2s}
+#royal-opening.opening .v6-paper{transform:translateY(-7%);transition:transform .4s ease .05s}
 /* sparkle dust + shimmering ornaments */
 .sp{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(#fffbe8,#f1cf7a 45%,transparent 72%);opacity:0;animation:twinkle 3.6s ease-in-out infinite;pointer-events:none;z-index:3}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1.35)}}
@@ -112,6 +113,17 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.js .rv,.js .scene .copy>*,.js #royal-opening .v6-copy>*{opacity:1!important;transform:none!important}#progress{display:none}}
 .event .btn span,.panel .btn span,.cover-action .btn span{color:inherit;font-size:inherit;letter-spacing:inherit;text-transform:none}
 .btn.small{color:#fff4db}.btn.off,.btn.off span{color:#79232a}
+
+#royal-opening .v6-flap{transition:transform .35s ease!important}
+
+.petal{display:none!important}
+.pt{position:absolute;top:-6%;z-index:4;pointer-events:none;border-radius:80% 10% 80% 15%;opacity:0;box-shadow:0 .3cqw .8cqw #7a232a22;animation-name:ptfall!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;will-change:transform}
+@keyframes ptfall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.9}50%{transform:translate(calc(var(--dx)*.4),90cqw) rotate(calc(var(--rot)*.5))}92%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),185cqw) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){.pt{animation-play-state:running!important;animation-name:ptfall!important;animation-duration:12s!important}}
+
+.rsvp-form.locked{opacity:.62}
+.btn.submit.sent,.btn.submit:disabled{background:#cdbba0!important;border-color:#b9a384!important;color:#7a6a52!important;cursor:default;box-shadow:none}
+.btn.submit.sent span,.btn.submit:disabled span{color:inherit}
 </style>
 </head>
 <body>
@@ -170,6 +182,20 @@ var CONFIG = {
       s.appendChild(sp);
     }
   });
+
+  /* ---------- falling petals ---------- */
+  (function () {
+    var cols = ['#f3b7b0,#e48e8a', '#fff1db,#f0c9a4', '#f7c85a,#e9a02a', '#f6a6b2,#e0708a'];
+    D.querySelectorAll('.scene, #royal-opening').forEach(function (s) {
+      for (var i = 0; i < 13; i++) {
+        var p = D.createElement('i'); p.className = 'pt'; p.setAttribute('aria-hidden', 'true');
+        var sz = 2.6 + Math.random() * 2.6, c = cols[i % cols.length];
+        p.style.cssText = 'left:' + (Math.random() * 96).toFixed(1) + '%;width:' + sz.toFixed(1) + 'cqw;height:' + (sz * 1.5).toFixed(1) + 'cqw;background:linear-gradient(130deg,' + c + ');' +
+          'animation-duration:' + (9 + Math.random() * 7).toFixed(1) + 's;animation-delay:-' + (Math.random() * 14).toFixed(1) + 's;--dx:' + ((Math.random() * 30 - 8)).toFixed(1) + 'cqw;--rot:' + (180 + Math.random() * 360).toFixed(0) + 'deg';
+        s.appendChild(p);
+      }
+    });
+  })();
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains('scene') ? 'in-view' : 'in'); io.unobserve(e.target); } });
   }, { threshold: .18 }) : null;
@@ -198,7 +224,7 @@ var CONFIG = {
   setInterval(tick, 1000);
 
   /* ---------- RSVP ---------- */
-  var guests = 1, KEY = 'mazumder-rsvp-v1';
+  var guests = 1, KEY = 'mazumder-rsvp-v1', IDK = 'mazumder-rsvp-id', rid = (function () { try { var v = localStorage.getItem(IDK); if (!v) { v = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem(IDK, v); } return v; } catch (e) { return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); } })();
   function setGuests(n) { guests = Math.max(1, Math.min(10, n)); $('g-out').textContent = num(guests); }
   $('g-minus').onclick = function () { setGuests(guests - 1); };
   $('g-plus').onclick = function () { setGuests(guests + 1); };
@@ -207,8 +233,18 @@ var CONFIG = {
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
 
+  function lock(on) {
+    var f = $('rsvp-form');
+    f.querySelectorAll('input,textarea,.stepper button').forEach(function (el) { el.disabled = on; });
+    f.classList.toggle('locked', on);
+    var b = f.querySelector('.submit');
+    b.disabled = on; b.classList.toggle('sent', on);
+    b.innerHTML = on ? '<span class="en">Reply sent ✓</span><span class="bn-only" lang="bn">উত্তর পাঠানো হয়েছে ✓</span>'
+                     : (editing ? '<span class="en">Update my reply</span><span class="bn-only" lang="bn">উত্তর হালনাগাদ করুন</span>' : '<span class="en">Send my reply</span><span class="bn-only" lang="bn">উত্তর পাঠান</span>');
+  }
+  var editing = false;
   function showThanks(r, sent) {
-    $('rsvp-form').hidden = true; var t = $('thanks'); t.hidden = false;
+    lock(true); var t = $('thanks'); t.hidden = false;
     var yes = r.resp === 'yes';
     $('thanks-h').textContent = yes ? tr('Thank you, ' + r.name + '! We can’t wait to celebrate with you.', 'ধন্যবাদ, ' + r.name + '! আপনার জন্য অপেক্ষায় রইলাম।')
                                     : tr('Thank you for letting us know, ' + r.name + '. You will be missed.', 'জানানোর জন্য ধন্যবাদ, ' + r.name + '। আপনার অভাব অনুভব করব।');
@@ -226,7 +262,7 @@ var CONFIG = {
   function post(r) {
     if (!CONFIG.rsvpEndpoint) return Promise.resolve(false);
     var body = new URLSearchParams(); body.append('name', r.name); body.append('response', r.resp === 'yes' ? 'Joyfully accepting' : 'Regretfully declining');
-    body.append('guests', r.resp === 'yes' ? r.guests : 0); body.append('message', r.message);
+    body.append('guests', r.resp === 'yes' ? r.guests : 0); body.append('message', r.message); body.append('id', rid);
     var ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 7000);
     return fetch(CONFIG.rsvpEndpoint, { method: 'POST', mode: 'no-cors', body: body, signal: ctl ? ctl.signal : undefined })
       .then(function () { clearTimeout(to); return true; }, function () { clearTimeout(to); return false; });
@@ -238,11 +274,11 @@ var CONFIG = {
     note.textContent = '';
     var r = { name: name, resp: $('resp-yes').checked ? 'yes' : 'no', guests: guests, message: $('r-msg').value.trim() };
     var btn = e.target.querySelector('.submit'); btn.disabled = true;
-    post(r).then(function (sent) { btn.disabled = false; r.sent = sent; save(r); showThanks(r, sent); });
+    post(r).then(function (sent) { r.sent = sent; save(r); editing = true; showThanks(r, sent); });
   });
-  $('edit-reply').onclick = function () { $('thanks').hidden = true; $('rsvp-form').hidden = false; };
+  $('edit-reply').onclick = function () { $('thanks').hidden = true; lock(false); syncResp(); $('r-name').focus(); };
   var saved = load();
-  if (saved) { $('r-name').value = saved.name; $(saved.resp === 'no' ? 'resp-no' : 'resp-yes').checked = true; $('r-msg').value = saved.message || ''; setGuests(saved.guests || 1); showThanks(saved, !!saved.sent); }
+  if (saved) { $('r-name').value = saved.name; $(saved.resp === 'no' ? 'resp-no' : 'resp-yes').checked = true; $('r-msg').value = saved.message || ''; setGuests(saved.guests || 1); editing = true; showThanks(saved, !!saved.sent); }
   syncResp();
 
   function renderAll() { renderVenue(); tick(); setGuests(guests); if (!$('thanks').hidden) { var s = load(); if (s) showThanks(s, !!s.sent); } }
@@ -268,7 +304,7 @@ var CONFIG = {
       e.preventDefault();
       if (op.classList.contains('opening')) return;
       op.classList.add('opening');
-      setTimeout(startTour, reduce ? 0 : 1100);
+      setTimeout(startTour, reduce ? 0 : 450);
     });
   });
 })();
